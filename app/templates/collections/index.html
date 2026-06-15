@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block title %}Мои подборки — Электронная библиотека{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2 class="h3 mb-0"><i class="bi bi-collection me-2 text-primary"></i>Мои подборки</h2>
+  <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#newCollectionModal">
+    <i class="bi bi-plus-circle me-1"></i>Добавить подборку
+  </button>
+</div>
+
+{% if collections %}
+<div class="table-responsive">
+  <table class="table table-hover align-middle">
+    <thead class="table-light">
+      <tr>
+        <th>#</th>
+        <th>Название подборки</th>
+        <th class="text-center">Книг</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for col in collections %}
+      <tr>
+        <td class="text-muted small">{{ loop.index }}</td>
+        <td><strong>{{ col.name }}</strong></td>
+        <td class="text-center"><span class="badge bg-primary rounded-pill">{{ col.books|length }}</span></td>
+        <td>
+          <a href="{{ url_for('collections.view', col_id=col.id) }}" class="btn btn-outline-primary btn-sm">
+            <i class="bi bi-eye me-1"></i>Просмотр
+          </a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="text-center py-5">
+  <i class="bi bi-collection display-1 text-muted"></i>
+  <h5 class="mt-3 text-muted">Подборок пока нет</h5>
+  <p class="text-muted">Создайте первую подборку, чтобы сохранять книги!</p>
+</div>
+{% endif %}
+
+<!-- New Collection Modal -->
+<div class="modal fade" id="newCollectionModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title"><i class="bi bi-collection me-2 text-primary"></i>Новая подборка</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <form action="{{ url_for('collections.create') }}" method="POST">
+        <div class="modal-body">
+          <label class="form-label fw-medium">Название подборки <span class="text-danger">*</span></label>
+          <input type="text" name="name" class="form-control" placeholder="Например: Любимые книги" required>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+          <button type="submit" class="btn btn-primary">Добавить</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

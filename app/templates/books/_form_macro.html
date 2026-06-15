@@ -1,0 +1,47 @@
+{% macro book_form(book, genres, is_edit) %}
+<div class="mb-3">
+  <label class="form-label fw-medium">Название <span class="text-danger">*</span></label>
+  <input type="text" name="title" class="form-control" value="{{ book.title if book else '' }}" required>
+</div>
+<div class="mb-3">
+  <label class="form-label fw-medium">Автор <span class="text-danger">*</span></label>
+  <input type="text" name="author" class="form-control" value="{{ book.author if book else '' }}" required>
+</div>
+<div class="row">
+  <div class="col-md-6 mb-3">
+    <label class="form-label fw-medium">Год издания <span class="text-danger">*</span></label>
+    <input type="number" name="year" class="form-control" value="{{ book.year if book else '' }}" min="1000" max="2100" required>
+  </div>
+  <div class="col-md-6 mb-3">
+    <label class="form-label fw-medium">Объём (страниц) <span class="text-danger">*</span></label>
+    <input type="number" name="pages" class="form-control" value="{{ book.pages if book else '' }}" min="1" required>
+  </div>
+</div>
+<div class="mb-3">
+  <label class="form-label fw-medium">Издательство <span class="text-danger">*</span></label>
+  <input type="text" name="publisher" class="form-control" value="{{ book.publisher if book else '' }}" required>
+</div>
+<div class="mb-3">
+  <label class="form-label fw-medium">Жанры <span class="text-danger">*</span></label>
+  <select name="genres" class="form-select" multiple size="5">
+    {% for genre in genres %}
+    <option value="{{ genre.id }}"
+      {% if book and genre in book.genres %}selected{% endif %}>
+      {{ genre.name }}
+    </option>
+    {% endfor %}
+  </select>
+  <div class="form-text">Удерживайте Ctrl (Cmd на Mac) для выбора нескольких жанров</div>
+</div>
+<div class="mb-3">
+  <label class="form-label fw-medium">Краткое описание <span class="text-danger">*</span></label>
+  <textarea name="description" id="description" class="form-control" rows="6">{{ book.description if book else '' }}</textarea>
+  <div class="form-text">Поддерживается язык разметки Markdown</div>
+</div>
+{% if not is_edit %}
+<div class="mb-3">
+  <label class="form-label fw-medium">Обложка <span class="text-danger">*</span></label>
+  <input type="file" name="cover" class="form-control" accept="image/*" required>
+</div>
+{% endif %}
+{% endmacro %}
